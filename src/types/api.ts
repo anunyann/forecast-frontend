@@ -52,3 +52,34 @@ export type PredictRequest = {
   sort_by?: "proba_oos" | "dt" | "product_id" | "pred_oos";
   sort_dir?: "asc" | "desc";
 };
+
+export type AdhocRow = {
+  dt: string;                // "YYYY-MM-DD"
+  product_id: string;
+  store_id: string;
+  discount?: number;
+  precpt?: number;
+  avg_temperature?: number;
+  avg_humidity?: number;
+  avg_wind_level?: number;
+  is_holiday?: number;       // 0 | 1
+  sale_amount?: number;
+  total_hours_empty_stock?: number;
+};
+
+export type PredictAdhocRequest = {
+  rows: AdhocRow[];
+  threshold?: number;
+};
+
+export type PredictAdhocResponse = {
+  model_version: "prod";
+  count: number;
+  items: {
+    dt: string;
+    product_id: string;
+    store_id: string;
+    proba_oos: number;     // 0..1
+    pred_oos: number;      // 0 or 1
+  }[];
+};
