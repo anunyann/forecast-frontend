@@ -82,4 +82,28 @@ export type PredictAdhocResponse = {
     proba_oos: number;     // 0..1
     pred_oos: number;      // 0 or 1
   }[];
+  features_used?: {
+    dt: string;
+    product_id: string;
+    store_id: string;
+    precpt?: number;
+    avg_temperature?: number;
+    avg_humidity?: number;
+    avg_wind_level?: number;
+    [key: string]: any;
+  }[];
+};
+
+export type DailyFactsRequest = {
+  dt: string;              // YYYY-MM-DD
+  product_id: string;
+  store_id: string;
+  sale_amount: number;     // required
+  discount?: number;
+  total_hours_empty_stock?: number;
+  is_holiday?: number;     // 0 | 1
+};
+
+export type DailyFactsResponse = {
+  message: string;
 };

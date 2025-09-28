@@ -158,8 +158,8 @@ export function AdhocRowForm({ rows, onRowsChange }: AdhocRowFormProps) {
               </div>
             </div>
 
-            {/* Basic Optional Fields */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Optional Fields */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor={`discount-${index}`} className="text-foreground">Discount</Label>
                 <Input
@@ -174,53 +174,6 @@ export function AdhocRowForm({ rows, onRowsChange }: AdhocRowFormProps) {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`precpt-${index}`} className="text-foreground">Precipitation</Label>
-                <Input
-                  id={`precpt-${index}`}
-                  type="number"
-                  step="0.01"
-                  value={row.precpt || ''}
-                  onChange={(e) => updateRow(index, 'precpt', parseFloat(e.target.value) || 0)}
-                  placeholder="0.00"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor={`avg_temperature-${index}`} className="text-foreground">Avg Temperature</Label>
-                <Input
-                  id={`avg_temperature-${index}`}
-                  type="number"
-                  step="0.1"
-                  value={row.avg_temperature || ''}
-                  onChange={(e) => updateRow(index, 'avg_temperature', parseFloat(e.target.value) || 0)}
-                  placeholder="0.0"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor={`avg_humidity-${index}`} className="text-foreground">Avg Humidity</Label>
-                <Input
-                  id={`avg_humidity-${index}`}
-                  type="number"
-                  step="0.1"
-                  value={row.avg_humidity || ''}
-                  onChange={(e) => updateRow(index, 'avg_humidity', parseFloat(e.target.value) || 0)}
-                  placeholder="0.0"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor={`avg_wind_level-${index}`} className="text-foreground">Avg Wind Level</Label>
-                <Input
-                  id={`avg_wind_level-${index}`}
-                  type="number"
-                  step="0.1"
-                  value={row.avg_wind_level || ''}
-                  onChange={(e) => updateRow(index, 'avg_wind_level', parseFloat(e.target.value) || 0)}
-                  placeholder="0.0"
-                />
-              </div>
-              <div className="space-y-2">
                 <div className="flex items-center space-x-2">
                   <Checkbox
                     id={`is_holiday-${index}`}
@@ -230,6 +183,10 @@ export function AdhocRowForm({ rows, onRowsChange }: AdhocRowFormProps) {
                   <Label htmlFor={`is_holiday-${index}`} className="text-foreground">Is Holiday</Label>
                 </div>
               </div>
+            </div>
+            
+            <div className="text-sm text-muted-foreground bg-muted/30 rounded-lg p-3 border border-dashboard-border">
+              <p>💡 Weather features are auto-filled from the last 3 days. No need to enter them.</p>
             </div>
 
             {/* Advanced Fields */}

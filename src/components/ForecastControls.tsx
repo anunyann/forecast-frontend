@@ -6,7 +6,8 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Filter, RotateCcw } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { CalendarIcon, Filter, RotateCcw, HelpCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import type { PredictRequest } from '@/types/api';
@@ -141,7 +142,19 @@ export function ForecastControls({ onFilterChange, isLoading }: ForecastControls
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label>Threshold</Label>
+              <div className="flex items-center gap-1">
+                <Label>Threshold</Label>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <HelpCircle className="w-4 h-4 text-muted-foreground" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Adjust the probability cutoff for Out of Stock classification.</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </div>
               <span className="text-sm font-medium text-foreground">
                 {threshold[0].toFixed(2)}
               </span>

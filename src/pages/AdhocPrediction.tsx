@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { ModelMetricsBadge } from '@/components/ModelMetricsBadge';
 import { AdhocRowForm } from '@/components/AdhocRowForm';
 import { AdhocResultsTable } from '@/components/AdhocResultsTable';
+import { TodaysDataModal } from '@/components/TodaysDataModal';
 import { Navigation } from '@/components/Navigation';
 import { Loader2, Zap } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
@@ -59,6 +60,14 @@ export default function AdhocPrediction() {
     const numValue = parseFloat(value);
     if (!isNaN(numValue) && numValue >= 0 && numValue <= 1) {
       setThreshold(numValue);
+    }
+  };
+
+  const updateRowDate = (date: string) => {
+    if (rows.length > 0) {
+      const newRows = [...rows];
+      newRows[0] = { ...newRows[0], dt: date };
+      setRows(newRows);
     }
   };
 
@@ -156,8 +165,8 @@ export default function AdhocPrediction() {
         {/* Input Rows Form */}
         <AdhocRowForm rows={rows} onRowsChange={setRows} />
 
-        {/* Predict Button */}
-        <div className="flex justify-center">
+        {/* Action Buttons */}
+        <div className="flex justify-center gap-4">
           <Button
             onClick={handlePredict}
             disabled={!isValidForPrediction || predictMutation.isPending}
@@ -176,6 +185,8 @@ export default function AdhocPrediction() {
               </>
             )}
           </Button>
+          
+          <TodaysDataModal onSuccess={updateRowDate} />
         </div>
 
         {/* Results */}

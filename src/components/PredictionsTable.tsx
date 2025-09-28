@@ -7,7 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Database, TrendingUp } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Database, TrendingUp, HelpCircle } from 'lucide-react';
 import type { PredictRequest, PredictResponse, PredictItem } from '@/types/api';
 
 interface PredictionsTableProps {
@@ -145,7 +146,19 @@ export function PredictionsTable({ filters, onFiltersChange }: PredictionsTableP
                   <SortButton column="proba_oos">Probability</SortButton>
                 </TableHead>
                 <TableHead className="w-32">
-                  <SortButton column="pred_oos">Prediction</SortButton>
+                  <div className="flex items-center gap-1">
+                    <SortButton column="pred_oos">Prediction</SortButton>
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <HelpCircle className="w-4 h-4 text-muted-foreground" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>Yes = Out of Stock predicted, No = In Stock predicted.</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  </div>
                 </TableHead>
               </TableRow>
             </TableHeader>

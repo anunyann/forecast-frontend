@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/hooks/use-toast';
-import type { LoginRequest, LoginResponse, ModelInfo, PredictRequest, PredictResponse, ApiError, PredictAdhocRequest, PredictAdhocResponse } from '@/types/api';
+import type { LoginRequest, LoginResponse, ModelInfo, PredictRequest, PredictResponse, ApiError, PredictAdhocRequest, PredictAdhocResponse, DailyFactsRequest, DailyFactsResponse } from '@/types/api';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api';
 
@@ -99,6 +99,14 @@ class ApiClient {
 
   async predictAdhoc(request: PredictAdhocRequest): Promise<PredictAdhocResponse> {
     return this.fetchJson<PredictAdhocResponse>('/predict/adhoc', {
+      method: 'POST',
+      body: request,
+      auth: true,
+    });
+  }
+
+  async addDailyFacts(request: DailyFactsRequest): Promise<DailyFactsResponse> {
+    return this.fetchJson<DailyFactsResponse>('/facts/daily', {
       method: 'POST',
       body: request,
       auth: true,
